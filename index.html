@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Validação CPF</title>
+</head>
+<body>
+
+<h2>Consulta CPF</h2>
+
+<input type="text" id="cpf" placeholder="Digite seu CPF">
+<button onclick="consultar()">Consultar</button>
+
+<p id="resultado"></p>
+
+<script>
+async function consultar() {
+  const cpf = document.getElementById("cpf").value.replace(/\D/g,'');
+
+  const response = await fetch("SUA_URL_SUPABASE", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": "SUA_API_KEY",
+      "Authorization": "Bearer SUA_API_KEY"
+    },
+    body: JSON.stringify({
+      cpf: cpf
+    })
+  });
+
+  const data = await response.json();
+
+  if(data.length > 0){
+    document.getElementById("resultado").innerText =
+      "Nome: " + data[0].nome + " | Info: " + data[0].informacoes;
+  } else {
+    document.getElementById("resultado").innerText = "CPF não encontrado.";
+  }
+}
+</script>
+
+</body>
+</html>
